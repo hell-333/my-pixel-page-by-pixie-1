@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Do You Still Love Me?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #2b0033, #6a0dad, #c8a2ff);
+    font-family: 'Press Start 2P', cursive;
+    color: #ff66cc;
+    text-align: center;
+}
+
+/* Soft blur overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    z-index: -1;
+}
+
+/* Floating Hearts */
+.heart-float {
+    position: absolute;
+    color: #ff66cc;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+h1 {
+    font-size: 22px;
+    text-shadow: 0 0 15px #ff66cc;
+}
+
+.subtext {
+    font-size: 10px;
+    color: #e0b3ff;
+    margin-top: 10px;
+}
+
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    border: none;
+    padding: 15px 25px;
+    margin: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+/* YES button glow grow */
+#yesBtn {
+    background: #ff66cc;
+    color: white;
+    border-radius: 30px;
+    box-shadow: 0 0 20px #ff66cc;
+}
+
+/* NO button shrink */
+#noBtn {
+    background: #999;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+img {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>do you still love me?</h1>
+<div class="subtext">be honest</div>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="yesClicked()">YES 💜</button>
+    <button id="noBtn" onclick="shrinkNo()">NO</button>
+</div>
+
+<script>
+
+/* Floating hearts generator */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-float");
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+/* YES grows bigger each click */
+let yesSize = 1;
+
+function yesClicked() {
+    yesSize += 0.2;
+    document.getElementById("yesBtn").style.transform = "scale(" + yesSize + ")";
+    document.getElementById("yesBtn").style.boxShadow = "0 0 30px #ff66cc";
+
+    if (yesSize > 2) {
+        document.body.innerHTML = `
+        <div style="text-align:center;">
+            <img src="yourimage.jpg" width="300"><br><br>
+            <h1>I knew it, you are literally obsessed with me noob billa 💜</h1>
+        </div>
+        `;
+    }
+}
+
+/* NO shrinks each click */
+function shrinkNo() {
+    let noBtn = document.getElementById("noBtn");
+    let currentSize = noBtn.offsetWidth;
+    noBtn.style.width = currentSize * 0.8 + "px";
+    noBtn.style.height = noBtn.offsetHeight * 0.8 + "px";
+}
+
+</script>
+
+</body>
+</html>
